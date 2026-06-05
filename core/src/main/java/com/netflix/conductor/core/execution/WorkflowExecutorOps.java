@@ -1869,6 +1869,9 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
             executionDAOFacade.updateWorkflow(workflow);
             updateAndPushParents(workflow, "reran");
             notifyWorkflowStatusListener(workflow, WorkflowEventType.RERAN);
+            // Notify parents only after this workflow is persisted as RUNNING, so the sweeper
+            // cannot read a stale FAILED status when it evaluates the parent's SUB_WORKFLOW task.
+            updateAndPushParents(workflow, "reran");
             decide(workflowId);
             updateAndPushParents(workflow, "reran");
             return true;
@@ -1920,6 +1923,9 @@ public class WorkflowExecutorOps implements WorkflowExecutor {
             executionDAOFacade.updateWorkflow(workflow);
             updateAndPushParents(workflow, "reran");
             notifyWorkflowStatusListener(workflow, WorkflowEventType.RETRIED);
+            // Notify parents only after this workflow is persisted as RUNNING, so the sweeper
+            // cannot read a stale FAILED status when it evaluates the parent's SUB_WORKFLOW task.
+            updateAndPushParents(workflow, "reran");
 
             // update tasks in datastore to update workflow-tasks relationship for archived
             // workflows
