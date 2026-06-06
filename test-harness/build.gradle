@@ -57,7 +57,7 @@ dependencies {
         // a netty version that conflicts with the one already on the test-harness classpath.
         exclude group: 'com.azure', module: 'azure-core-http-netty'
     }
-    testImplementation 'com.azure:azure-core-http-jdk-httpclient:1.0.3'
+    testImplementation 'com.azure:azure-core-http-jdk-httpclient:1.1.4'
     testImplementation 'com.google.cloud:google-cloud-storage:2.36.1'
     testImplementation 'com.google.http-client:google-http-client:1.44.1'
     testImplementation project(':conductor-gcs-storage')
