@@ -117,18 +117,18 @@ jobs:
         with:
           report_paths: "**/build/test-results/test/TEST-*.xml"
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: build-artifacts
           path: "**/build/reports"
       - name: Upload coverage report
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage-report
           path: build/reports/jacoco/aggregated
       - name: Store Buildscan URL
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: build-scan
           path: "buildscan.log"
@@ -192,13 +192,13 @@ jobs:
         with:
           report_paths: "test-harness/build/test-results/test/TEST-*.xml"
       - name: Upload test-harness reports
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-harness-reports
           path: "test-harness/build/reports"
       - name: Upload test-harness coverage report
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-harness-coverage-report
@@ -306,7 +306,7 @@ jobs:
           with open(summary, "a") as fh:
               fh.write("\n".join(lines) + "\n")
       - name: Upload E2E reports
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: e2e-reports-${{ matrix.name }}
@@ -352,7 +352,7 @@ jobs:
         run: yarn test:e2e
 
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
