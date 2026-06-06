@@ -131,13 +131,13 @@ configurations {
 }
 
 dependencies {
-    conductorClientRaw('org.conductoross:conductor-client:5.0.1') { transitive = false }
+    conductorClientRaw('org.conductoross:conductor-client:5.0.3') { transitive = false }
 }
 
 // Strip bundled com.netflix.conductor.common.* classes from the fat JAR.
 // These conflict with the project's own conductor-common module.
 task stripConductorClient(type: Jar) {
-    archiveBaseName = 'conductor-client-5.0.1-stripped'
+    archiveBaseName = 'conductor-client-5.0.3-stripped'
     destinationDirectory = layout.buildDirectory.dir('stripped-libs')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(zipTree(configurations.conductorClientRaw.singleFile)) {
